@@ -10,8 +10,8 @@
   <meta name="description" content="Soft goo in a glass chamber, or right inside your screen. Release blobs, watch them rise, pull them, let them go." />
   <title>bloop</title>
   <meta name="claude:search" content="A relaxing 3D goo toy. Tap to release soft blobs that rise, wobble, bump and merge into a living mass at the top of a floating glass chamber, or of your whole screen; pull pieces off and let them float back. Color themes including liquid-metal Mercury with nonsense gravity, a movable light that can shine from behind the goo, adjustable chamber width, phone tilt, soft synthesized bloops, and an exhale phase that glows and restarts. Fidget toy, calm sensory play." />
-  <script type="module" crossorigin src="./assets/index-D1U7fDmh.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BLP8PGfE.css">
+  <script type="module" crossorigin src="./assets/index-Dr9Y4bL6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dkbaqtcr.css">
 </head>
 <body>
   <div id="app"></div>
@@ -24,6 +24,18 @@
       <button id="go-free" class="primary">Play freely</button>
       <button id="go-breathe" class="secondary">Breathe · <span>70 seconds</span></button>
       <p class="fine" id="tilt-note">Tilt your phone to tip the goo.</p>
+    </div>
+  </div>
+
+  <div id="calib" class="overlay gone" aria-hidden="true">
+    <div class="card cal" role="dialog" aria-labelledby="cal-title">
+      <h2 id="cal-title">Tilt</h2>
+      <p class="how" id="cal-hint" aria-live="polite"></p>
+      <div class="level" aria-hidden="true"><div class="bubble" id="cal-dot"></div></div>
+      <div class="row"><span class="lbl">gentle</span><input type="range" id="cal-sens" min="0.4" max="1.6" step="0.01" aria-label="Tilt sensitivity" /><span class="lbl r">eager</span></div>
+      <button id="cal-done" class="primary" disabled>Finding upright…</button>
+      <button id="cal-again" class="primary" hidden>Try again</button>
+      <button id="cal-skip" class="textbtn">Play without tilt</button>
     </div>
   </div>
 
@@ -63,11 +75,11 @@
         </div>
       </div>
     </section>
-    <section>
+    <section id="tilt-section">
       <h2>Tilt</h2>
       <div class="row tight">
         <div class="seg" id="tilt-on"><button data-v="on">On</button><button data-v="off">Off</button></div>
-        <button class="mini" id="tilt-level">Level</button>
+        <button class="mini" id="tilt-cal">Calibrate</button>
       </div>
       <div class="row"><span class="lbl">gentle</span><input type="range" id="tilt-sens" min="0.4" max="1.6" step="0.01" aria-label="Tilt sensitivity" /><span class="lbl r">eager</span></div>
       <p class="status" id="tilt-status"></p>

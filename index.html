@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0610" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Soft goo in a glass chamber, or right inside your screen. Release blobs, watch them rise, pull them, let them go." />
+  <title>bloop</title>
+  <meta name="claude:search" content="A relaxing 3D goo toy. Tap to release soft blobs that rise, wobble, bump and merge into a living mass at the top of a floating glass chamber, or of your whole screen; pull pieces off and let them float back. Color themes including liquid-metal Mercury with nonsense gravity, a movable light that can shine from behind the goo, adjustable chamber width, phone tilt, soft synthesized bloops, and an exhale phase that glows and restarts. Fidget toy, calm sensory play." />
+  <script type="module" crossorigin src="./assets/index-0linBP3c.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BLP8PGfE.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="intro" class="overlay">
+    <div class="card">
+      <h1>bloop</h1>
+      <p class="lede">Soft goo, gently rising.</p>
+      <p class="how">Tap to release a blob. Hold to grow it.<br />Pull at the top to stretch it. Let go, and it floats home.</p>
+      <button id="go-free" class="primary">Play freely</button>
+      <button id="go-breathe" class="secondary">Breathe · <span>70 seconds</span></button>
+      <p class="fine" id="tilt-note">Tilt your phone to tip the goo.</p>
+    </div>
+  </div>
+
+  <button id="finished" class="ghost" hidden>finished</button>
+  <button id="gear" class="icon gear" aria-label="Settings" aria-expanded="false" aria-controls="sheet">
+    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2.6h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.8c.1.6.1 1.3 0 1.9l2 1.8-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.8a6 6 0 0 1 0-1.9l-2-1.8 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+  </button>
+
+  <div id="sheet" class="sheet" role="dialog" aria-label="Settings" aria-hidden="true">
+    <div class="sheet-top"><span class="grab"></span><button class="close" id="sheet-close" aria-label="Close settings">&#x2715;</button></div>
+    <section>
+      <h2>Look</h2>
+      <div class="chips" id="presets"></div>
+      <div class="swatches">
+        <div class="blobs" id="blob-colors"></div>
+        <label class="sw small"><input type="color" id="c-liquid" aria-label="Liquid color" /><span>liquid</span></label>
+        <label class="sw small"><input type="color" id="c-bg" aria-label="Room color" /><span>room</span></label>
+        <label class="sw small"><input type="color" id="c-glow" aria-label="Glow color" /><span>glow</span></label>
+      </div>
+      <div class="row"><span class="lbl">wax</span><input type="range" id="finish" min="0" max="1" step="0.01" aria-label="Finish, wax to metal" /><span class="lbl r">metal</span></div>
+    </section>
+    <section>
+      <h2>Chamber</h2>
+      <div class="row tight">
+        <div class="seg" id="shape"><button data-v="cylinder">Glass</button><button data-v="screen">Full screen</button></div>
+        <div class="seg" id="gravity"><button data-v="steady">Rises</button><button data-v="nonsense">Nonsense</button></div>
+      </div>
+      <div class="row" id="width-row"><span class="lbl">narrow</span><input type="range" id="width" min="0.5" max="1.5" step="0.01" aria-label="Chamber width" /><span class="lbl r">wide</span></div>
+    </section>
+    <section>
+      <h2>Light</h2>
+      <div class="lightrow">
+        <div class="pad" id="lightpad" role="slider" aria-label="Light position: drag, or use the arrow keys" tabindex="0"><div class="orb" id="orb"></div><div class="dot" id="lightdot"></div></div>
+        <div class="lightctl">
+          <div class="seg" id="light-side"><button data-v="front">Front</button><button data-v="behind">Behind</button></div>
+          <div class="row"><span class="lbl">dim</span><input type="range" id="light-power" min="0.2" max="2" step="0.01" aria-label="Light brightness" /><span class="lbl r">bright</span></div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Tilt</h2>
+      <div class="row tight">
+        <div class="seg" id="tilt-on"><button data-v="on">On</button><button data-v="off">Off</button></div>
+        <button class="mini" id="tilt-level">Level</button>
+      </div>
+      <div class="row"><span class="lbl">gentle</span><input type="range" id="tilt-sens" min="0.4" max="1.6" step="0.01" aria-label="Tilt sensitivity" /><span class="lbl r">eager</span></div>
+      <p class="status" id="tilt-status"></p>
+    </section>
+    <button class="reset" id="reset">Reset everything</button>
+  </div>
+  <button id="sound" class="icon" aria-label="Sound on">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <div id="hint">tap · hold · pull</div>
+  <div id="word">exhale</div>
+  <div id="debug" hidden></div>
+
+</body>
+</html>

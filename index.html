@@ -10,8 +10,8 @@
   <meta name="description" content="Soft goo in a glass chamber, or right inside your screen. Release blobs, watch them rise, pull them, let them go." />
   <title>bloop</title>
   <meta name="claude:search" content="A relaxing 3D goo toy. Tap to release soft blobs that rise, wobble, bump and merge into a living mass at the top of a floating glass chamber, or of your whole screen; pull pieces off and let them float back. Color themes including liquid-metal Mercury with nonsense gravity, a movable light that can shine from behind the goo, adjustable chamber width, phone tilt, soft synthesized bloops, and an exhale phase that glows and restarts. Fidget toy, calm sensory play." />
-  <script type="module" crossorigin src="./assets/index-CpbhRg3G.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B2kzkdV-.css">
+  <script type="module" crossorigin src="./assets/index-HetYDtZy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-hwRxswzL.css">
 </head>
 <body>
   <div id="app"></div>
@@ -23,7 +23,7 @@
       <p class="how">Tap to release a blob. Hold to grow it.<br />Pull at the top to stretch it. Let go, and it floats home.</p>
       <button id="go-free" class="primary">Play freely</button>
       <button id="go-breathe" class="secondary">Breathe · <span>70 seconds</span></button>
-      <p class="fine" id="tilt-note">Tilt your phone to pour the goo around.</p>
+      <p class="fine" id="tilt-note">Tilt your phone and the goo slides toward the edge you dip.</p>
     </div>
   </div>
 
@@ -41,7 +41,7 @@
 
   <i id="tip-left" class="tip-edge left" aria-hidden="true"></i>
   <i id="tip-right" class="tip-edge right" aria-hidden="true"></i>
-  <p id="tip-warn" class="tip-warn" role="status">Tilting too far: the screen may turn sideways.</p>
+  <p id="tip-warn" class="tip-warn" role="status">Tilting too far: the screen may turn sideways.<small>Portrait Orientation Lock in Control Center stops that.</small></p>
 
   <button id="finished" class="ghost" hidden>finished</button>
   <button id="gear" class="icon gear" aria-label="Settings" aria-expanded="false" aria-controls="sheet">
@@ -53,12 +53,13 @@
     <section>
       <h2>Look</h2>
       <div class="chips" id="presets"></div>
+      <div class="row tight"><div class="seg" id="goo-kind"><button data-v="solid">Solid</button><button data-v="clear">Clear</button></div></div>
       <div class="swatches">
         <div class="blobs" id="blob-colors"></div>
         <label class="sw small"><input type="color" id="c-liquid" aria-label="Liquid color" /><span>liquid</span></label>
         <label class="sw small"><input type="color" id="c-glow" aria-label="Glow color" /><span>glow</span></label>
       </div>
-      <div class="row"><span class="lbl">wax</span><input type="range" id="finish" min="0" max="1" step="0.01" aria-label="Finish, wax to metal" /><span class="lbl r">metal</span></div>
+      <div class="row"><span class="lbl" id="finish-lo">wax</span><input type="range" id="finish" min="0" max="1" step="0.01" aria-label="Finish, wax to metal" /><span class="lbl r" id="finish-hi">metal</span></div>
       <div class="row"><span class="lbl">black</span><input type="range" id="stars" min="0" max="1" step="0.01" aria-label="Stars behind the goo, none to dense" /><span class="lbl r">starry</span></div>
     </section>
     <section>
@@ -79,6 +80,10 @@
         </div>
       </div>
     </section>
+    <section>
+      <h2>Music <span class="val" id="pitch-val"></span></h2>
+      <div class="row"><span class="lbl">lower</span><input type="range" id="pitch" min="-12" max="12" step="1" aria-label="Music pitch, in semitones" /><span class="lbl r">higher</span></div>
+    </section>
     <section id="tilt-section">
       <h2>Tilt</h2>
       <div class="row tight">
@@ -96,6 +101,6 @@
   <div id="hint">tap · hold · pull</div>
   <div id="word">exhale</div>
   <div id="debug" hidden></div>
-
+
 </body>
 </html>

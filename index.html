@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Soft goo in a glass chamber, or right inside your screen. Release blobs, watch them rise, pull them, let them go." />
+  <meta name="description" content="Soft goo right inside your screen. Release blobs, watch them rise, pull them, let them go." />
   <title>bloop</title>
-  <meta name="claude:search" content="A relaxing 3D goo toy. Tap to release soft blobs that rise, wobble, bump and merge into a living mass at the top of a floating glass chamber, or of your whole screen; pull pieces off and let them float back. Color themes including liquid-metal Mercury with nonsense gravity, a movable light that can shine from behind the goo, adjustable chamber width, phone tilt, soft synthesized bloops, and an exhale phase that glows and restarts. Fidget toy, calm sensory play." />
-  <script type="module" crossorigin src="./assets/index-dmcVzNUM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-GlsEi4CZ.css">
+  <meta name="claude:search" content="A relaxing 3D goo toy. Tap to release soft blobs that rise, wobble, bump and merge into a living mass at the top of your screen; pull pieces off and let them float back. Color themes including liquid-metal Mercury with nonsense gravity, a movable light that can shine from behind the goo, phone tilt, soft synthesized bloops, and an exhale phase that glows and restarts. Fidget toy, calm sensory play." />
+  <script type="module" crossorigin src="./assets/index-D0dwsDrC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CufRAo7y.css">
 </head>
 <body>
   <div id="app"></div>
@@ -19,8 +19,9 @@
   <div id="intro" class="overlay">
     <div class="card">
       <h1>bloop</h1>
-      <p class="lede">Soft goo, gently rising.</p>
+      <p class="lede">Soft, floating, reflective goo.</p>
       <p class="how">Tap to release a blob. Hold to grow it.<br />Pull at the top to stretch it. Let go, and it floats home.</p>
+      <p class="how">Hint: use Settings to enable camera and float together.</p>
       <button id="go-free" class="primary">Play freely</button>
       <button id="go-breathe" class="secondary">Breathe · <span>70 seconds</span></button>
       <p class="fine" id="tilt-note">Tilt your phone and the goo slides toward the edge you dip.</p>
@@ -74,12 +75,10 @@
       <p class="status" id="camera-status" aria-live="polite"></p>
     </section>
     <section>
-      <h2>Chamber</h2>
+      <h2>Gravity</h2>
       <div class="row tight">
-        <div class="seg" id="shape"><button data-v="cylinder">Glass</button><button data-v="screen">Full screen</button></div>
         <div class="seg" id="gravity"><button data-v="steady">Rises</button><button data-v="nonsense">Nonsense</button></div>
       </div>
-      <div class="row" id="width-row"><span class="lbl">narrow</span><input type="range" id="width" min="0.5" max="1.5" step="0.01" aria-label="Chamber width" /><span class="lbl r">wide</span></div>
     </section>
     <section>
       <h2>Light</h2>

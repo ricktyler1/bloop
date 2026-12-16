@@ -10,7 +10,7 @@
   <meta name="description" content="Soft goo in a glass chamber, or right inside your screen. Release blobs, watch them rise, pull them, let them go." />
   <title>bloop</title>
   <meta name="claude:search" content="A relaxing 3D goo toy. Tap to release soft blobs that rise, wobble, bump and merge into a living mass at the top of a floating glass chamber, or of your whole screen; pull pieces off and let them float back. Color themes including liquid-metal Mercury with nonsense gravity, a movable light that can shine from behind the goo, adjustable chamber width, phone tilt, soft synthesized bloops, and an exhale phase that glows and restarts. Fidget toy, calm sensory play." />
-  <script type="module" crossorigin src="./assets/index-7DrnpNJd.js"></script>
+  <script type="module" crossorigin src="./assets/index-BXeG4yq8.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CrRAsKvT.css">
 </head>
 <body>
@@ -65,6 +65,8 @@
     <section id="camera-section">
       <h2>Camera</h2>
       <div class="row tight"><div class="seg" id="camera-on"><button data-v="on">On</button><button data-v="off">Off</button></div></div>
+      <div class="row"><span class="lbl">small</span><input type="range" id="cam-size" min="0" max="1" step="0.01" aria-label="Camera reflection size, small to large" /><span class="lbl r">large</span></div>
+      <div class="row"><span class="lbl">sharp</span><input type="range" id="cam-soft" min="0" max="1" step="0.01" aria-label="Camera reflection softness, sharp to soft" /><span class="lbl r">soft</span></div>
       <p class="status" id="camera-status" aria-live="polite"></p>
     </section>
     <section>

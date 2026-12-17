@@ -10,8 +10,8 @@
   <meta name="description" content="Soft goo right inside your screen. Release blobs, watch them rise, pull them, let them go." />
   <title>bloop</title>
   <meta name="claude:search" content="A relaxing 3D goo toy. Tap to release soft blobs that rise, wobble, bump and merge into a living mass at the top of your screen; pull pieces off and let them float back. Color themes including liquid-metal Mercury with nonsense gravity, a movable light that can shine from behind the goo, phone tilt, soft synthesized bloops, and an exhale phase that glows and restarts. Fidget toy, calm sensory play." />
-  <script type="module" crossorigin src="./assets/index-3AUpzK6l.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-WLX7yXp6.css">
+  <script type="module" crossorigin src="./assets/index-CN-Sw7_f.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C7WD9Zpn.css">
 </head>
 <body>
   <div id="app"></div>
@@ -23,7 +23,10 @@
       <p class="how">Tap to release a blob. Hold to grow it.<br />Pull the goo to stretch it. Blobs that touch melt together.</p>
       <p class="how">Hint: use Settings to enable camera and float together.</p>
       <button id="go-free" class="primary">Play freely</button>
-      <button id="go-breathe" class="secondary">Breathe · <span>70 seconds</span></button>
+      <div class="pair">
+        <button id="go-breathe" class="secondary">Breathe<small>70 seconds</small></button>
+        <button id="go-auto" class="secondary">Auto<small>plays by itself</small></button>
+      </div>
       <p class="fine" id="tilt-note">Tilt your phone and the goo slides toward the edge you dip.</p>
     </div>
   </div>
@@ -79,6 +82,7 @@
       <div class="row tight">
         <div class="seg" id="gravity"><button data-v="steady">Rises</button><button data-v="nonsense">Nonsense</button></div>
       </div>
+      <p class="status" id="gravity-note" hidden>Auto has its own: the goo swims about, melts together and splits apart by itself.</p>
     </section>
     <section>
       <h2>Light</h2>
